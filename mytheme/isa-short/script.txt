@@ -1,0 +1,13 @@
+Let's build a computer with just four instructions.
+LOAD puts a number into a register, a tiny box inside the chip.
+ADD adds a number to it. STORE copies it out to memory.
+And JUMP tells the computer which line to run next.
+That's an instruction set: the complete list of what a chip understands.
+Now, a program. One plus two plus three.
+Load one.
+Add two. That's three.
+Add three. Six.
+Store it in memory.
+Then jump to the same line, and the computer simply waits.
+Real chips, like x86, ARM and RISC-V, work the same way. Their lists are just much longer.
+Every app you've ever used runs on steps like these.

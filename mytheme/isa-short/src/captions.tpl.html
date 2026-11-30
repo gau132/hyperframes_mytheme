@@ -7,9 +7,9 @@
     }
     .cap {
       position: absolute;
-      left: 120px;
-      width: 660px;
-      top: 1190px;
+      left: 140px;
+      width: 800px;
+      top: 1520px;
       text-align: center;
       font-size: 46px;
       line-height: 1.1;
@@ -17,7 +17,7 @@
     }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
-    %%CAPTIONS%%
+    <div id="cap-band" data-layout-allow-safe-zone>%%CAPTIONS%%</div>
   </div>
   <script>
     window.__timelines["captions"] = gsap.timeline({ paused: true }).set({}, {}, 49);

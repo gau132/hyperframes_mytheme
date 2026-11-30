@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Lato", "Roboto", sans-serif;
+    }
+    .cap {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 1520px;
+      text-align: center;
+      font-size: 46px;
+      line-height: 1.1;
+      color: var(--color-ink, #ece6e2);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" data-layout-allow-safe-zone>      <div id="cap-01" class="clip cap" data-start="0.30" data-duration="3.03" data-track-index="0">Here is one RISC-V instruction:</div>
+      <div id="cap-02" class="clip cap" data-start="3.33" data-duration="2.01" data-track-index="0">add x9, x20, x21.</div>
+      <div id="cap-03" class="clip cap" data-start="5.39" data-duration="1.89" data-track-index="0">It is an R-type instruction,</div>
+      <div id="cap-04" class="clip cap" data-start="7.28" data-duration="0.94" data-track-index="0">so its 32 bits</div>
+      <div id="cap-05" class="clip cap" data-start="8.22" data-duration="1.83" data-track-index="0">split into six fields.</div>
+      <div id="cap-06" class="clip cap" data-start="10.10" data-duration="1.75" data-track-index="0">From left to right:</div>
+      <div id="cap-07" class="clip cap" data-start="11.85" data-duration="1.56" data-track-index="0">funct7, rs2, rs1,</div>
+      <div id="cap-08" class="clip cap" data-start="13.41" data-duration="2.37" data-track-index="0">funct3, rd and opcode.</div>
+      <div id="cap-09" class="clip cap" data-start="15.84" data-duration="1.43" data-track-index="0">Their widths are</div>
+      <div id="cap-10" class="clip cap" data-start="17.27" data-duration="0.99" data-track-index="0">7, 5, 5, 3,</div>
+      <div id="cap-11" class="clip cap" data-start="18.26" data-duration="1.51" data-track-index="0">5 and 7 bits.</div>
+      <div id="cap-12" class="clip cap" data-start="19.82" data-duration="1.11" data-track-index="0">funct7 is zero,</div>
+      <div id="cap-13" class="clip cap" data-start="20.93" data-duration="1.11" data-track-index="0">so all seven of</div>
+      <div id="cap-14" class="clip cap" data-start="22.03" data-duration="1.68" data-track-index="0">its bits are zero.</div>
+      <div id="cap-15" class="clip cap" data-start="23.76" data-duration="1.66" data-track-index="0">rs2 is 21,</div>
+      <div id="cap-16" class="clip cap" data-start="25.42" data-duration="2.16" data-track-index="0">register x21,</div>
+      <div id="cap-17" class="clip cap" data-start="27.58" data-duration="2.51" data-track-index="0">binary 10101.</div>
+      <div id="cap-18" class="clip cap" data-start="30.14" data-duration="1.56" data-track-index="0">rs1 is 20,</div>
+      <div id="cap-19" class="clip cap" data-start="31.69" data-duration="2.03" data-track-index="0">register x20,</div>
+      <div id="cap-20" class="clip cap" data-start="33.72" data-duration="2.38" data-track-index="0">binary 10100.</div>
+      <div id="cap-21" class="clip cap" data-start="36.15" data-duration="1.15" data-track-index="0">funct3 is zero:</div>
+      <div id="cap-22" class="clip cap" data-start="37.30" data-duration="0.84" data-track-index="0">three bits,</div>
+      <div id="cap-23" class="clip cap" data-start="38.14" data-duration="1.04" data-track-index="0">all zero.</div>
+      <div id="cap-24" class="clip cap" data-start="39.23" data-duration="1.08" data-track-index="0">rd is 9,</div>
+      <div id="cap-25" class="clip cap" data-start="40.32" data-duration="3.25" data-track-index="0">destination register x9,</div>
+      <div id="cap-26" class="clip cap" data-start="43.57" data-duration="2.11" data-track-index="0">binary 01001.</div>
+      <div id="cap-27" class="clip cap" data-start="45.73" data-duration="1.98" data-track-index="0">The opcode is 51,</div>
+      <div id="cap-28" class="clip cap" data-start="47.72" data-duration="1.87" data-track-index="0">which is 0110011</div>
+      <div id="cap-29" class="clip cap" data-start="49.58" data-duration="1.52" data-track-index="0">in binary.</div>
+      <div id="cap-30" class="clip cap" data-start="51.15" data-duration="1.13" data-track-index="0">Joined together,</div>
+      <div id="cap-31" class="clip cap" data-start="52.28" data-duration="1.06" data-track-index="0">the fields form</div>
+      <div id="cap-32" class="clip cap" data-start="53.34" data-duration="1.48" data-track-index="0">one 32-bit word.</div>
+      <div id="cap-33" class="clip cap" data-start="54.88" data-duration="1.59" data-track-index="0">Group the bits in fours;</div>
+      <div id="cap-34" class="clip cap" data-start="56.46" data-duration="0.86" data-track-index="0">each group is</div>
+      <div id="cap-35" class="clip cap" data-start="57.32" data-duration="1.28" data-track-index="0">one hex digit.</div>
+      <div id="cap-36" class="clip cap" data-start="58.65" data-duration="2.16" data-track-index="0">The word is hex</div>
+      <div id="cap-37" class="clip cap" data-start="60.81" data-duration="1.79" data-track-index="0">015A 04B3.</div>
+      <div id="cap-38" class="clip cap" data-start="62.65" data-duration="2.04" data-track-index="0">The opcode, funct3 and funct7</div>
+      <div id="cap-39" class="clip cap" data-start="64.69" data-duration="0.56" data-track-index="0">say add;</div>
+      <div id="cap-40" class="clip cap" data-start="65.25" data-duration="1.55" data-track-index="0">the other three fields</div>
+      <div id="cap-41" class="clip cap" data-start="66.80" data-duration="1.69" data-track-index="0">name the registers.</div></div>
+  </div>
+  <script>
+    window.__timelines["captions"] = gsap.timeline({ paused: true }).set({}, {}, 70.8);
+  </script>
+</template>

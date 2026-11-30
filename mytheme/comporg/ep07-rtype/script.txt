@@ -1,0 +1,14 @@
+Here is one RISC-V instruction: add x9, x20, x21.
+It is an R-type instruction, so its 32 bits split into six fields.
+From left to right: funct7, rs2, rs1, funct3, rd and opcode.
+Their widths are 7, 5, 5, 3, 5 and 7 bits.
+funct7 is zero, so all seven of its bits are zero.
+rs2 is 21, register x21, binary 10101.
+rs1 is 20, register x20, binary 10100.
+funct3 is zero: three bits, all zero.
+rd is 9, destination register x9, binary 01001.
+The opcode is 51, which is 0110011 in binary.
+Joined together, the fields form one 32-bit word.
+Group the bits in fours; each group is one hex digit.
+The word is hex 015A 04B3.
+The opcode, funct3 and funct7 say add; the other three fields name the registers.

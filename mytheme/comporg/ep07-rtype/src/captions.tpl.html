@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Lato", "Roboto", sans-serif;
+    }
+    .cap {
+      position: absolute;
+      left: 140px;
+      width: 800px;
+      top: 1520px;
+      text-align: center;
+      font-size: 46px;
+      line-height: 1.1;
+      color: var(--color-ink, #ece6e2);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band" data-layout-allow-safe-zone>%%CAPTIONS%%</div>
+  </div>
+  <script>
+    window.__timelines["captions"] = gsap.timeline({ paused: true }).set({}, {}, %%TOTAL%%);
+  </script>
+</template>

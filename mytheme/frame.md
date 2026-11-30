@@ -3,7 +3,7 @@ version: alpha
 name: MyTheme — Derivation Blackboard (video / frame layer)
 description: >
   A math-explainer look: one idea drawn, transformed and connected on a pure black ground.
-  The only voice is a LaTeX-style serif; colour is meaning — every concept owns one hue and
+  The only voice is Lato (Roboto as alternate), a clean humanist sans; colour is meaning — every concept owns one hue and
   keeps it in every formula and every diagram. Thin white axes, solid arrows, no shadow,
   no glow, no chrome. Motion is a continuous derivation paced by the narration: strokes are
   written, formulas morph term by term, 3D is shown by a slow camera orbit.
@@ -27,11 +27,10 @@ colors:
   highlight: "#FFFF00" # rare: a single term the narration is pointing at
 
 typography:
-  # One family for everything. Latin Modern Roman / CMU Serif need @font-face (not bundled);
-  # EB Garamond is the bundled fallback.
+  # One family for everything: Lato (bundled). Roboto (bundled) is the alternate.
   equation:
     {
-      fontFamily: "Latin Modern Roman",
+      fontFamily: "Lato",
       cqw: 2.6,
       weight: 400,
       style: "upright",
@@ -39,7 +38,7 @@ typography:
     }
   vector-label:
     {
-      fontFamily: "Latin Modern Roman",
+      fontFamily: "Lato",
       cqw: 1.6,
       weight: 400,
       style: "italic",
@@ -47,15 +46,15 @@ typography:
     }
   small-label:
     {
-      fontFamily: "Latin Modern Roman",
+      fontFamily: "Lato",
       cqw: 1.0,
       weight: 400,
       style: "upright",
       note: "secondary labels, grey or concept colour",
     }
-  title: { fontFamily: "Latin Modern Roman", cqw: 4.0, weight: 400, note: "chapter titles only" }
+  title: { fontFamily: "Lato", cqw: 4.0, weight: 400, note: "chapter titles only" }
   cjk-body:
-    { fontFamily: "Noto Serif TC", cqw: 1.6, weight: 400, note: "Chinese text; needs @font-face" }
+    { fontFamily: "Noto Sans TC", cqw: 1.6, weight: 400, note: "Chinese text; needs @font-face" }
 
 spacing:
   pad-top: "6cqh" # formula baseline band
@@ -91,7 +90,7 @@ formulas, axes, vectors, points. Nothing decorates.
 **Key characteristics:**
 
 - **Pure black ground.** Flat `#000000`, no gradient, texture, vignette or glow.
-- **One typeface.** A LaTeX Computer Modern–style serif; upright for formulas, italic for vector labels.
+- **One typeface.** Lato (or Roboto), regular weight; upright for formulas, italic for vector labels.
 - **Colour is meaning.** Each concept owns one colour for the whole film and keeps it in the formula _and_ the diagram, so the viewer links them without reading. Operators and neutral terms stay ink or grey.
 - **Thin geometry.** Axes are hairline white with ticks, no grid. Vectors are solid arrows 2–3× the axis weight.
 - **Big silence.** Formula top-centre, diagram in the lower-middle, 50–60% of the frame empty. No corner labels, logos, frames or HUD.
@@ -135,7 +134,7 @@ formulas, axes, vectors, points. Nothing decorates.
 ## BANNED
 
 - Gradients, glow, bloom, particles, glass cards, drop shadows, rounded containers.
-- Any second typeface; sans-serif display type; bold weights.
+- Any second typeface; serif or decorative display type; bold weights.
 - Re-colouring a concept mid-film; using a concept colour for decoration.
 - Icons, emoji, stock imagery, bullet lists, corner labels.
 - Elements that fade-and-slide-up; idle breathing or floating; bounce.

@@ -1,0 +1,198 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--color-ground, #000000);
+      font-family: "Lato", "Roboto", sans-serif;
+      color: var(--color-ink, #ece6e2);
+    }
+    .abs {
+      position: absolute;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .k-op {
+      color: var(--color-concept-1, #f0c419);
+    }
+    .k-rd {
+      color: var(--color-concept-2, #2e9e5b);
+    }
+    .k-rs1 {
+      color: var(--color-concept-3, #58c4dd);
+    }
+    .k-rs2 {
+      color: var(--color-concept-4, #fc6255);
+    }
+    .write {
+      clip-path: inset(-40% 100% -40% -40%);
+    }
+    .instr {
+      font-size: 96px;
+    }
+    #stage {
+      position: absolute;
+      inset: 0;
+      transform: translateY(-19px);
+    }
+    #bits-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .cell {
+      position: absolute;
+      top: 900px;
+      width: 28px;
+      height: 64px;
+      border: 2px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .bd {
+      font-size: 30px;
+      line-height: 1;
+      opacity: 0;
+    }
+    .lab {
+      font-size: 32px;
+    }
+    .wid {
+      font-size: 28px;
+      color: #9a9a9a;
+      opacity: 0;
+    }
+    .val {
+      font-size: 80px;
+      opacity: 0;
+    }
+    .reg {
+      font-size: 32px;
+      opacity: 0;
+    }
+    .hx {
+      font-size: 96px;
+      opacity: 0;
+    }
+    .hxp {
+      font-size: 48px;
+      color: #9a9a9a;
+      opacity: 0;
+    }
+    .fb {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .nib {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    #word-box {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="stage" data-layout-allow-safe-zone>
+      <!-- The hook: the instruction, on screen from frame 0 -->
+      <div id="instr" class="abs instr">
+        <span class="k-op">add</span> <span class="k-rd">x9</span>, <span class="k-rs1">x20</span>,
+        <span class="k-rs2">x21</span>
+      </div>
+
+      <svg id="bits-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <rect id="word-box" pathLength="1" x="84" y="892" width="912" height="80" />
+%%SVG%%
+      </svg>
+
+%%CELLS%%
+
+%%LABELS%%
+
+      <!-- Hex digits, one per nibble -->
+      <div id="hex-x" class="abs hxp" style="left: 58px; top: 1262px">0x</div>
+%%HEX%%
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const { S, D, T, E } = %%TIMING%%;
+      const SM = "power2.inOut";
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- static placement (outside the timeline) ----
+      const put = (sel, x, y, xp = -50, yp = 0) =>
+        gsap.set(sel, { left: x, top: y, xPercent: xp, yPercent: yp, x: 0, y: 0 });
+      put("#instr", 540, 660, -50, -50);
+      for (const k of E.keys) {
+        put(`#lab-${k.key}`, k.cx, 1002);
+        put(`#val-${k.key}`, k.cx, 1080);
+        if (k.reg) put(`#reg-${k.key}`, k.cx, 1172);
+        put(`#wid-${k.key}`, k.cx, 1040);
+      }
+      for (let n = 0; n < 8; n++) put(`#hex-${n}`, 148 + 112 * n, 1250);
+
+      // ---- helpers ----
+      const write = (sel, t, d = 0.45) =>
+        tl.fromTo(
+          sel,
+          { clipPath: "inset(-40% 100% -40% -40%)" },
+          { clipPath: "inset(-40% -40% -40% -40%)", duration: d, ease: SM },
+          t,
+        );
+      const fade = (sel, to, t, d = 0.4) => tl.to(sel, { opacity: to, duration: d, ease: SM }, t);
+      const draw = (sel, t, d = 0.6) =>
+        tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: SM }, t);
+
+      // ---- 1. the bar appears (L2) ----
+      tl.fromTo(".cell", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.012, ease: "none" }, E.bar);
+
+      // ---- 2. each field is named: label and bracket land together (L3) ----
+      for (const k of E.keys) {
+        write(`#lab-${k.key}`, E.lab[k.key], 0.45);
+        draw(`#fb-${k.key}`, E.lab[k.key], 0.6);
+      }
+
+      // ---- 3. the widths (L4) ----
+      E.keys.forEach((k, i) => fade(`#wid-${k.key}`, 1, E.w[i], 0.35));
+
+      // ---- 4. each field's bits write in, then its value and register (L5–L10) ----
+      for (const k of E.keys) {
+        tl.fromTo(
+          `.bd-${k.key}`,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, stagger: E.stag[k.key], ease: "none" },
+          E.bits[k.key],
+        );
+        fade(`#val-${k.key}`, 1, E.val[k.key], 0.3);
+        if (k.reg) fade(`#reg-${k.key}`, 1, E.reg[k.key], 0.3);
+      }
+
+      // ---- 5. the whole word (L11) ----
+      draw("#word-box", E.word, 0.8);
+
+      // ---- 6. nibbles and hex (L12–L13) ----
+      tl.fromTo(".nib", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.07, ease: SM }, E.nib);
+      fade("#hex-x", 1, E.hexlabel, 0.3);
+      for (let n = 0; n < 8; n++) fade(`#hex-${n}`, 1, E.hex[n], 0.2);
+
+      tl.set({}, {}, T);
+      window.__timelines["scene"] = tl;
+    })();
+  </script>
+</template>

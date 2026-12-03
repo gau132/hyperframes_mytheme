@@ -1,0 +1,4 @@
+# Render output and media cache; regenerate with `hyperframes render`
+*.mp4
+.media/
+assets/voice/*.wav

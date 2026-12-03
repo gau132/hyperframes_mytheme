@@ -1,0 +1,20 @@
+:root {
+  --bg: #000000;
+  --fg: #ece6e2;
+  --muted: #888888;
+  --surface: #0e0e0e;
+  --border: #ffffff;
+  --brand: #58c4dd;
+  --accent: #f0c419;
+  --accent-2: #83c167;
+  --font-display: Lato, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: Lato, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Source Code Pro", "SFMono-Regular", Consolas, monospace;
+  --radius: 0cqmin;
+  --space-1: 1.2cqmin;
+  --space-2: 3cqmin;
+  --space-3: 6cqmin;
+  --dur-beat: 1s;
+  --ease-standard: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-emphasis: cubic-bezier(0.65, 0, 0.35, 1);
+}

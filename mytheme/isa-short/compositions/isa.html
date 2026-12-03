@@ -1,0 +1,352 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--color-ground, #000000);
+      font-family: "Lato", "Roboto", sans-serif;
+      color: var(--color-ink, #ece6e2);
+    }
+    .abs {
+      position: absolute;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .hero {
+      font-size: 120px;
+      letter-spacing: 0.02em;
+    }
+    .def {
+      font-size: 40px;
+      color: #9a9a9a;
+      clip-path: inset(-40% 100% -40% -40%);
+    }
+    .k-load {
+      color: var(--color-concept-1, #f0c419);
+    }
+    .k-add {
+      color: var(--color-concept-2, #2e9e5b);
+    }
+    .k-store {
+      color: var(--color-concept-3, #58c4dd);
+    }
+    .k-jump {
+      color: var(--color-concept-4, #fc6255);
+    }
+    .write {
+      clip-path: inset(-40% 100% -40% -40%);
+    }
+    .small-label {
+      font-size: 32px;
+      color: #9a9a9a;
+      letter-spacing: 0.04em;
+    }
+    .num {
+      font-size: 40px;
+      color: #9a9a9a;
+    }
+    .op {
+      font-size: 64px;
+    }
+    .arg {
+      font-size: 64px;
+    }
+    .val {
+      font-size: 96px;
+      opacity: 0;
+    }
+    .mn {
+      position: absolute;
+      width: 98px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 1;
+      color: #8a8a8a;
+      opacity: 0;
+    }
+    #stage {
+      position: absolute;
+      inset: 0;
+      transform: translateY(220px);
+    }
+    #isa-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .box {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    #isa-loop {
+      fill: none;
+      stroke: var(--color-concept-4, #fc6255);
+      stroke-width: 4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    #isa-loop-head {
+      fill: var(--color-concept-4, #fc6255);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="isa" data-width="1080" data-height="1920">
+    <div id="stage" data-layout-allow-safe-zone>
+      <svg id="isa-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <rect
+          id="isa-box-r0"
+          class="box"
+          pathLength="1"
+          x="245"
+          y="1020"
+          width="280"
+          height="130"
+        />
+        <rect
+          id="isa-box-mem"
+          class="box"
+          pathLength="1"
+          x="575"
+          y="1020"
+          width="280"
+          height="130"
+        />
+        <path id="isa-loop" pathLength="1" d="M 710 894 C 685 946, 495 946, 465 894" />
+        <polygon id="isa-loop-head" points="465,894 482.6,906.2 469.4,915" />
+      </svg>
+
+      <!-- The four instructions: the hook, on screen from frame 0 -->
+      <div id="w-load" class="abs hero k-load">LOAD</div>
+      <div id="w-add" class="abs hero k-add">ADD</div>
+      <div id="w-store" class="abs hero k-store">STORE</div>
+      <div id="w-jump" class="abs hero k-jump">JUMP</div>
+
+      <div id="d-load" class="abs def">number → register</div>
+      <div id="d-add" class="abs def">register + number</div>
+      <div id="d-store" class="abs def">register → memory</div>
+      <div id="d-jump" class="abs def">go to line n</div>
+
+      <div id="set-label" class="abs small-label write">INSTRUCTION SET</div>
+
+      <!-- Register and memory -->
+      <div id="lbl-r0" class="abs small-label write">REGISTER R0</div>
+      <div id="lbl-mem" class="abs small-label write">MEMORY · SUM</div>
+      <div id="r0-v0" class="abs val" data-layout-allow-overlap>0</div>
+      <div id="r0-v1" class="abs val" data-layout-allow-overlap>1</div>
+      <div id="r0-v3" class="abs val" data-layout-allow-overlap>3</div>
+      <div id="r0-v6" class="abs val" data-layout-allow-overlap>6</div>
+      <div id="mem-v0" class="abs val" data-layout-allow-overlap>0</div>
+      <div id="mem-v6" class="abs val" data-layout-allow-overlap>6</div>
+      <div id="ghost-6" class="abs val" data-layout-allow-overlap>6</div>
+
+      <!-- The program -->
+      <div id="p0" class="abs write">
+        <span class="num">0&nbsp;&nbsp;</span><span class="op k-load">LOAD&nbsp;&nbsp;</span
+        ><span class="arg">1</span>
+      </div>
+      <div id="p1" class="abs write">
+        <span class="num">1&nbsp;&nbsp;</span
+        ><span class="op k-add">ADD&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="arg">2</span>
+      </div>
+      <div id="p2" class="abs write">
+        <span class="num">2&nbsp;&nbsp;</span
+        ><span class="op k-add">ADD&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="arg">3</span>
+      </div>
+      <div id="p3" class="abs write">
+        <span class="num">3&nbsp;&nbsp;</span><span class="op k-store">STORE&nbsp;</span
+        ><span class="arg">sum</span>
+      </div>
+      <div id="p4" class="abs write">
+        <span class="num">4&nbsp;&nbsp;</span><span class="op k-jump">JUMP&nbsp;&nbsp;</span
+        ><span class="arg">4</span>
+      </div>
+      <div id="pc" class="abs" style="font-size: 44px; opacity: 0">▶</div>
+
+      <!-- Real instruction sets: a wall of real mnemonics -->
+          <div class="mn" style="left:295px;top:500px">MOV</div>
+    <div class="mn" style="left:393px;top:500px">SUB</div>
+    <div class="mn" style="left:491px;top:500px">MUL</div>
+    <div class="mn" style="left:589px;top:500px">DIV</div>
+    <div class="mn" style="left:687px;top:500px">CMP</div>
+    <div class="mn" style="left:295px;top:555px">AND</div>
+    <div class="mn" style="left:393px;top:555px">ORR</div>
+    <div class="mn" style="left:491px;top:555px">XOR</div>
+    <div class="mn" style="left:589px;top:555px">LSL</div>
+    <div class="mn" style="left:687px;top:555px">LSR</div>
+    <div class="mn" style="left:295px;top:610px">CALL</div>
+    <div class="mn" style="left:393px;top:610px">RET</div>
+    <div class="mn" style="left:491px;top:610px">PUSH</div>
+    <div class="mn" style="left:589px;top:610px">POP</div>
+    <div class="mn" style="left:687px;top:610px">BEQ</div>
+    <div class="mn" style="left:295px;top:665px">BNE</div>
+    <div class="mn" style="left:393px;top:665px">BLT</div>
+    <div class="mn" style="left:491px;top:665px">BGE</div>
+    <div class="mn" style="left:589px;top:665px">LDR</div>
+    <div class="mn" style="left:687px;top:665px">STR</div>
+    <div class="mn" style="left:295px;top:720px">LDP</div>
+    <div class="mn" style="left:393px;top:720px">STP</div>
+    <div class="mn" style="left:491px;top:720px">CBZ</div>
+    <div class="mn" style="left:589px;top:720px">TBZ</div>
+    <div class="mn" style="left:687px;top:720px">ADDI</div>
+    <div class="mn" style="left:295px;top:775px">SLLI</div>
+    <div class="mn" style="left:393px;top:775px">SRAI</div>
+    <div class="mn" style="left:491px;top:775px">LUI</div>
+    <div class="mn" style="left:589px;top:775px">AUIPC</div>
+    <div class="mn" style="left:687px;top:775px">JAL</div>
+    <div class="mn" style="left:295px;top:830px">JALR</div>
+    <div class="mn" style="left:393px;top:830px">LW</div>
+    <div class="mn" style="left:491px;top:830px">SW</div>
+    <div class="mn" style="left:589px;top:830px">LB</div>
+    <div class="mn" style="left:687px;top:830px">SB</div>
+    <div class="mn" style="left:295px;top:885px">FADD</div>
+    <div class="mn" style="left:393px;top:885px">FMUL</div>
+    <div class="mn" style="left:491px;top:885px">FDIV</div>
+    <div class="mn" style="left:589px;top:885px">SQRT</div>
+    <div class="mn" style="left:687px;top:885px">NEG</div>
+    <div class="mn" style="left:295px;top:940px">NOT</div>
+    <div class="mn" style="left:393px;top:940px">TEST</div>
+    <div class="mn" style="left:491px;top:940px">LEA</div>
+    <div class="mn" style="left:589px;top:940px">INC</div>
+    <div class="mn" style="left:687px;top:940px">DEC</div>
+    <div class="mn" style="left:295px;top:995px">SHL</div>
+    <div class="mn" style="left:393px;top:995px">SHR</div>
+    <div class="mn" style="left:491px;top:995px">ROL</div>
+    <div class="mn" style="left:589px;top:995px">ROR</div>
+    <div class="mn" style="left:687px;top:995px">CSEL</div>
+    <div class="mn" style="left:295px;top:1050px">MADD</div>
+    <div class="mn" style="left:393px;top:1050px">MSUB</div>
+    <div class="mn" style="left:491px;top:1050px">UDIV</div>
+    <div class="mn" style="left:589px;top:1050px">SDIV</div>
+    <div class="mn" style="left:687px;top:1050px">BL</div>
+    <div class="mn" style="left:295px;top:1105px">BR</div>
+    <div class="mn" style="left:393px;top:1105px">SVC</div>
+    <div class="mn" style="left:491px;top:1105px">ECALL</div>
+    <div class="mn" style="left:589px;top:1105px">FENCE</div>
+    <div class="mn" style="left:687px;top:1105px">CMOV</div>
+
+      <!-- Closing line -->
+      <div id="end-1" class="abs write" style="font-size: 96px">instruction set</div>
+      <div id="end-2" class="abs write" style="font-size: 46px; color: #9a9a9a">
+        = what a chip understands
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const { S } = {"S": [0.3, 3.5, 8.3, 12.3, 15.9, 20.8, 24.2, 25.6, 27.6, 29.4, 31.3, 35.5, 43.2], "D": [2.837333, 4.48, 3.733333, 3.157333, 4.352, 2.944, 0.981333, 1.578667, 1.408, 1.450667, 3.648, 7.253333, 3.221333]};
+      const SM = "power2.inOut";
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- static placement (outside the timeline) ----
+      const put = (sel, x, y, xp = -50) =>
+        gsap.set(sel, { left: x, top: y, xPercent: xp, yPercent: -50, x: 0, y: 0 });
+      const heroY = { load: 390, add: 545, store: 700, jump: 855 };
+      for (const [k, y] of Object.entries(heroY)) {
+        put(`#w-${k}`, 540, y);
+        put(`#d-${k}`, 540, y + 76);
+      }
+      put("#set-label", 540, 445);
+      put("#lbl-r0", 245, 990, 0);
+      put("#lbl-mem", 575, 990, 0);
+      for (const id of ["#r0-v0", "#r0-v1", "#r0-v3", "#r0-v6", "#ghost-6"]) put(id, 385, 1085);
+      for (const id of ["#mem-v0", "#mem-v6"]) put(id, 715, 1085);
+      const lineY = (i) => 535 + 82 * i;
+      for (let i = 0; i < 5; i++) put(`#p${i}`, 365, lineY(i), 0);
+      put("#pc", 317, lineY(0), 0);
+      put("#end-1", 540, 640);
+      put("#end-2", 540, 740);
+      gsap.set(".mn", { x: 0, y: 0 });
+
+      // ---- helpers ----
+      const write = (sel, t, d = 0.45) =>
+        tl.fromTo(
+          sel,
+          { clipPath: "inset(-40% 100% -40% -40%)" },
+          { clipPath: "inset(-40% -40% -40% -40%)", duration: d, ease: SM },
+          t,
+        );
+      const fade = (sel, to, t, d = 0.4) => tl.to(sel, { opacity: to, duration: d, ease: SM }, t);
+      const roll = (from, to, t) => {
+        tl.to(from, { y: -50, opacity: 0, duration: 0.35, ease: SM }, t);
+        tl.fromTo(to, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: SM }, t);
+      };
+      const drawBox = (sel, t) =>
+        tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: SM }, t);
+      const pcTo = (i, t) => tl.to("#pc", { y: lineY(i) - lineY(0), duration: 0.35, ease: SM }, t);
+
+      // ---- 1. the four instructions (L2–L4) ----
+      const dim = ["#w-add", "#w-store", "#w-jump"];
+      fade(dim, 0.3, S[1]);
+      write("#d-load", S[1] + 0.2);
+      drawBox("#isa-box-r0", S[1] + 1.9);
+      write("#lbl-r0", S[1] + 2.1);
+      fade("#r0-v0", 1, S[1] + 2.4, 0.3);
+
+      fade("#w-load", 0.3, S[2]);
+      fade("#w-add", 1, S[2]);
+      write("#d-add", S[2] + 0.2);
+      fade("#w-add", 0.3, S[2] + 1.6);
+      fade("#w-store", 1, S[2] + 1.6);
+      write("#d-store", S[2] + 1.8);
+      drawBox("#isa-box-mem", S[2] + 2.9);
+      write("#lbl-mem", S[2] + 3.1);
+      fade("#mem-v0", 1, S[2] + 3.4, 0.3);
+
+      fade("#w-store", 0.3, S[3] + 0.2);
+      fade("#w-jump", 1, S[3] + 0.2);
+      write("#d-jump", S[3] + 0.4);
+
+      // ---- 2. they become one list: the instruction set (L5) ----
+      fade(["#w-load", "#w-add", "#w-store"], 1, S[4]);
+      fade(["#d-load", "#d-add", "#d-store", "#d-jump"], 0, S[4]);
+      const rowX = { load: 200, add: 390, store: 590, jump: 790 };
+      for (const [k, x] of Object.entries(rowX)) {
+        tl.to(`#w-${k}`, { x: x - 540, y: 380 - heroY[k], scale: 0.467, duration: 1.1, ease: SM }, S[4] + 0.3);
+      }
+      write("#set-label", S[4] + 1.3);
+
+      // ---- 3. a program (L6) ----
+      for (let i = 0; i < 5; i++) write(`#p${i}`, S[5] + 0.2 + 0.28 * i);
+      fade("#pc", 1, S[5] + 2.9, 0.3);
+
+      // ---- 4. run it (L7–L11) ----
+      roll("#r0-v0", "#r0-v1", S[6] + 0.4);
+      pcTo(1, S[7]);
+      roll("#r0-v1", "#r0-v3", S[7] + 0.75);
+      pcTo(2, S[8]);
+      roll("#r0-v3", "#r0-v6", S[8] + 1.0);
+      pcTo(3, S[9]);
+      tl.fromTo("#ghost-6", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, S[9] + 0.4);
+      tl.fromTo("#ghost-6", { x: 0 }, { x: 330, duration: 0.7, ease: SM }, S[9] + 0.4);
+      tl.fromTo("#ghost-6", { y: 0 }, { y: -70, duration: 0.35, ease: "power1.out" }, S[9] + 0.4);
+      tl.to("#ghost-6", { y: 0, duration: 0.35, ease: "power1.in" }, S[9] + 0.75);
+      tl.to("#ghost-6", { opacity: 0, duration: 0.01, ease: "none" }, S[9] + 1.1);
+      tl.to("#mem-v0", { opacity: 0, duration: 0.01, ease: "none" }, S[9] + 1.1);
+      tl.to("#mem-v6", { opacity: 1, duration: 0.01, ease: "none" }, S[9] + 1.1);
+      pcTo(4, S[10]);
+      tl.fromTo("#isa-loop", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: SM }, S[10] + 0.6);
+      fade("#isa-loop-head", 1, S[10] + 1.3, 0.15);
+
+      // ---- 5. real chips: the list gets much longer (L12) ----
+      const program = ["#p0", "#p1", "#p2", "#p3", "#p4", "#pc", "#isa-loop", "#isa-loop-head",
+        "#isa-box-r0", "#isa-box-mem", "#lbl-r0", "#lbl-mem", "#r0-v6", "#mem-v6"];
+      fade(program, 0, S[11] + 0.1, 0.6);
+      tl.fromTo(".mn", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.045, ease: "none" }, S[11] + 0.8);
+
+      // ---- 6. the one idea (L13) ----
+      fade([".mn", "#set-label"], 0, S[12] - 0.3, 0.6);
+      write("#end-1", S[12] + 0.6, 0.6);
+      write("#end-2", S[12] + 1.4, 0.6);
+
+      tl.set({}, {}, 49);
+      window.__timelines["isa"] = tl;
+    })();
+  </script>
+</template>

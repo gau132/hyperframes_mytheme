@@ -1,0 +1,294 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: var(--color-ground, #000000);
+      font-family: "Lato", "Roboto", sans-serif;
+      color: var(--color-ink, #ece6e2);
+    }
+    #vec-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .axis {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .tick {
+      stroke: #ffffff;
+      stroke-width: 2;
+      opacity: 0;
+    }
+    .vec line {
+      stroke-width: 5;
+      stroke-linecap: butt;
+    }
+    .vec-a line {
+      stroke: var(--color-concept-1, #f0c419);
+    }
+    .vec-a polygon {
+      fill: var(--color-concept-1, #f0c419);
+    }
+    .vec-b line {
+      stroke: var(--color-concept-2, #2e9e5b);
+    }
+    .vec-b polygon {
+      fill: var(--color-concept-2, #2e9e5b);
+    }
+    .vec-c line {
+      stroke: var(--color-concept-3, #58c4dd);
+    }
+    .vec-c polygon {
+      fill: var(--color-concept-3, #58c4dd);
+    }
+    .vec-r line {
+      stroke: var(--color-relation, #f28b82);
+      stroke-width: 3;
+    }
+    .vec-r polygon {
+      fill: var(--color-relation, #f28b82);
+    }
+    .head {
+      opacity: 0;
+    }
+
+    /* Vector notation: italic letter with a small arrow above it. */
+    .v {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      padding-top: 0.45em;
+    }
+    .v::after {
+      content: "→";
+      position: absolute;
+      left: 0.12em;
+      right: 0;
+      top: 0.05em;
+      text-align: center;
+      font-size: 0.6em;
+      font-style: normal;
+    }
+
+    .term {
+      position: absolute;
+      top: 80px;
+      font-size: 80px;
+      line-height: 1;
+      clip-path: inset(-60% 100% -60% -100%);
+    }
+    .op {
+      padding-top: 0.45em;
+    }
+    .c-a {
+      color: var(--color-concept-1, #f0c419);
+    }
+    .c-b {
+      color: var(--color-concept-2, #2e9e5b);
+    }
+    .c-c {
+      color: var(--color-concept-3, #58c4dd);
+    }
+    .c-r {
+      color: var(--color-relation, #f28b82);
+    }
+
+    .label {
+      position: absolute;
+      font-size: 52px;
+      line-height: 1;
+      clip-path: inset(-60% 100% -60% -100%);
+    }
+    .label-r {
+      font-size: 44px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="vectors" data-width="1920" data-height="1080">
+    <svg id="vec-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <!-- Axes: origin (760, 860), one unit = 150 px -->
+      <path id="vec-axis-x" class="axis" pathLength="1" d="M 440 860 L 1600 860" />
+      <path id="vec-axis-y" class="axis" pathLength="1" d="M 760 1000 L 760 250" />
+      <g id="vec-ticks">
+        <line class="tick" x1="610" y1="852" x2="610" y2="868" />
+        <line class="tick" x1="910" y1="852" x2="910" y2="868" />
+        <line class="tick" x1="1060" y1="852" x2="1060" y2="868" />
+        <line class="tick" x1="1210" y1="852" x2="1210" y2="868" />
+        <line class="tick" x1="1360" y1="852" x2="1360" y2="868" />
+        <line class="tick" x1="1510" y1="852" x2="1510" y2="868" />
+        <line class="tick" x1="752" y1="710" x2="768" y2="710" />
+        <line class="tick" x1="752" y1="560" x2="768" y2="560" />
+        <line class="tick" x1="752" y1="410" x2="768" y2="410" />
+      </g>
+
+      <!-- Each vector: outer group is positioned by GSAP, inner group carries a fixed rotation. -->
+      <g id="vec-r" class="vec vec-r">
+        <g transform="rotate(-18.435)">
+          <line id="vec-r-line" x1="0" y1="0" x2="0" y2="0" />
+          <g id="vec-r-head" class="head"><polygon points="0,-9 22,0 0,9" /></g>
+        </g>
+      </g>
+      <g id="vec-c" class="vec vec-c">
+        <g transform="rotate(-36.87)">
+          <line id="vec-c-line" x1="0" y1="0" x2="0" y2="0" />
+          <g id="vec-c-head" class="head"><polygon points="0,-12 28,0 0,12" /></g>
+        </g>
+      </g>
+      <g id="vec-a" class="vec vec-a">
+        <g transform="rotate(-18.435)">
+          <line id="vec-a-line" x1="0" y1="0" x2="0" y2="0" />
+          <g id="vec-a-head" class="head"><polygon points="0,-12 28,0 0,12" /></g>
+        </g>
+      </g>
+      <g id="vec-b" class="vec vec-b">
+        <g transform="rotate(-63.435)">
+          <line id="vec-b-line" x1="0" y1="0" x2="0" y2="0" />
+          <g id="vec-b-head" class="head"><polygon points="0,-12 28,0 0,12" /></g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Formula: five fixed slots, 90 px apart, centred on 960 -->
+    <div id="f-a" class="term c-a"><span class="v">a</span></div>
+    <div id="f-plus" class="term op">+</div>
+    <div id="f-minus" class="term op">−</div>
+    <div id="f-b" class="term c-b"><span class="v">b</span></div>
+    <div id="f-eq" class="term op">=</div>
+    <div id="f-c" class="term c-c"><span class="v">c</span></div>
+
+    <!-- Labels at the vectors -->
+    <div id="l-a" class="label c-a"><span class="v">a</span></div>
+    <div id="l-b" class="label c-b"><span class="v">b</span></div>
+    <div id="l-c" class="label c-c"><span class="v">c</span></div>
+    <div id="l-r" class="label label-r c-r">
+      <span class="v">c</span> − <span class="v">b</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const O = { x: 760, y: 860 };
+      const U = 150;
+      const at = (vx, vy) => ({ x: O.x + vx * U, y: O.y - vy * U });
+      const SMOOTH = "power2.inOut";
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Static placement, applied once outside the timeline.
+      const slot = (i) => 780 + 90 * i;
+      const place = (sel, x, y) => gsap.set(sel, { left: x, top: y, xPercent: -50, yPercent: -50 });
+      gsap.set(["#f-a", "#f-plus", "#f-minus", "#f-b", "#f-eq", "#f-c"], {
+        xPercent: -50,
+        x: 0,
+        y: 0,
+      });
+      gsap.set("#f-a", { left: slot(0) });
+      gsap.set(["#f-plus", "#f-minus"], { left: slot(1) });
+      gsap.set("#f-b", { left: slot(2) });
+      gsap.set("#f-eq", { left: slot(3) });
+      gsap.set("#f-c", { left: slot(4) });
+
+      place("#l-a", 1010, 820);
+      place("#l-b", 785, 680);
+      place("#l-c", 1080, 700);
+      place("#l-r", 1120, 425);
+      gsap.set(["#l-a", "#l-b", "#l-c", "#l-r"], { x: 0, y: 0 });
+
+      gsap.set(["#vec-a", "#vec-b", "#vec-c"], { x: O.x, y: O.y });
+      gsap.set("#vec-r", { x: at(1, 2).x, y: at(1, 2).y });
+
+      // Write-on helpers.
+      const write = (sel, t, d = 0.5) =>
+        tl.fromTo(
+          sel,
+          { clipPath: "inset(-60% 100% -60% -100%)" },
+          { clipPath: "inset(-60% -100% -60% -100%)", duration: d, ease: SMOOTH },
+          t,
+        );
+      const grow = (id, len, head, t, d = 1.1) => {
+        tl.fromTo(`#${id}-head`, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, t);
+        tl.fromTo(
+          `#${id}-line`,
+          { attr: { x2: 0 } },
+          { attr: { x2: len - head }, duration: d, ease: SMOOTH },
+          t,
+        );
+        tl.fromTo(`#${id}-head`, { x: -head }, { x: len - head, duration: d, ease: SMOOTH }, t);
+      };
+
+      // 0.2 – 1.6  axes
+      tl.fromTo(
+        "#vec-axis-x",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.2, ease: SMOOTH },
+        0.2,
+      );
+      tl.fromTo(
+        "#vec-axis-y",
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.2, ease: SMOOTH },
+        0.4,
+      );
+      tl.fromTo(
+        "#vec-ticks .tick",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, stagger: 0.04, ease: "none" },
+        1.0,
+      );
+
+      // 1.4 – 2.7  vector a
+      write("#f-a", 1.4);
+      grow("vec-a", Math.hypot(3, 1) * U, 28, 1.5);
+      write("#l-a", 2.3, 0.4);
+
+      // 2.6 – 4.0  vector b
+      write("#f-plus", 2.6, 0.3);
+      write("#f-b", 2.8);
+      grow("vec-b", Math.hypot(1, 2) * U, 28, 2.8);
+      write("#l-b", 3.6, 0.4);
+
+      // 4.1 – 5.1  b slides tip-to-tail onto a
+      const shift = { x: 3 * U, y: -1 * U };
+      tl.to("#vec-b", { x: O.x + shift.x, y: O.y + shift.y, duration: 1.0, ease: SMOOTH }, 4.1);
+      tl.to("#l-b", { x: shift.x + 30, y: shift.y + 20, duration: 1.0, ease: SMOOTH }, 4.1);
+
+      // 5.2 – 6.6  vector c = a + b
+      write("#f-eq", 5.2, 0.3);
+      write("#f-c", 5.4);
+      grow("vec-c", Math.hypot(4, 3) * U, 28, 5.4);
+      write("#l-c", 6.2, 0.4);
+
+      // 6.6 – 7.6  b returns to the origin; formula morphs a + b = c  →  c − b = a
+      tl.to("#vec-b", { x: O.x, y: O.y, duration: 1.0, ease: SMOOTH }, 6.6);
+      tl.to("#l-b", { x: 0, y: 0, duration: 1.0, ease: SMOOTH }, 6.6);
+      tl.to("#f-a", { x: 360, duration: 1.0, ease: SMOOTH }, 6.6);
+      tl.to("#f-a", { y: 110, duration: 0.5, ease: "power1.out" }, 6.6);
+      tl.to("#f-a", { y: 0, duration: 0.5, ease: "power1.in" }, 7.1);
+      tl.to("#f-c", { x: -360, duration: 1.0, ease: SMOOTH }, 6.6);
+      tl.to("#f-c", { y: -75, duration: 0.5, ease: "power1.out" }, 6.6);
+      tl.to("#f-c", { y: 0, duration: 0.5, ease: "power1.in" }, 7.1);
+      tl.to("#f-plus", { opacity: 0, duration: 0.4, ease: "none" }, 6.8);
+      tl.fromTo(
+        "#f-minus",
+        { opacity: 0, clipPath: "inset(-60% -100% -60% -100%)" },
+        { opacity: 1, duration: 0.4, ease: "none" },
+        7.1,
+      );
+
+      // 7.6 – 8.6  relation: c − b drawn from b's tip to c's tip
+      grow("vec-r", Math.hypot(3, 1) * U, 22, 7.6, 0.9);
+      write("#l-r", 7.9, 0.4);
+
+      // 8.6 – 10.0 hold
+      tl.set({}, {}, 10);
+
+      window.__timelines["vectors"] = tl;
+    })();
+  </script>
+</template>
